@@ -3,6 +3,14 @@ html {
   box-sizing: border-box;
 }
 
+.cdc-gs202510-banner {
+    background: #FBF0E8;
+    padding: 0.25rem 1rem;
+    margin: 0.5rem auto;
+    border-radius: 0.25rem;
+    color: #000;
+}
+
 *, *::after, *::before {
   box-sizing: inherit;
 }
@@ -1685,7 +1693,7 @@ table tbody th {
 table th,
 table td {
   background-color: #ffffff;
-  border: 1px solid #5b616b;
+  border: 2px solid #5b616b;
   padding: 1.5rem;
 }
 

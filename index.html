@@ -33,7 +33,12 @@
 </head>
 
 <body class="no-js">
-
+    <!--     <p class="cdc-gs202510-banner">
+        During the government shutdown, only websites supporting excepted functions will be updated.
+        As a result, the information on this website may not be up to date and the agency may not be
+        able to respond to inquiries. Updates regarding government operating status and resumption of
+        normal operations can be found at <a href="https://www.opm.gov/" target="_blank">https://www.opm.gov/</a>.
+    </p> -->
     <!-- Global Include -->
     <!-- #include virtual="/NHISDataQueryTool/TemplatePackage/4.0/includes/global-alert.html" -->
     <div class="container-fluid header-wrapper">
@@ -79,7 +84,7 @@
                             and are released prior to final data editing and final weighting to provide access
                             to the most recent information from the NHIS. Estimates can be grouped by demographic
                             characteristics (such as age, race and Hispanic origin, or sex).
-                            Estimates based on NHIS quarterly data are available in
+                            Estimates based on NHIS quarterly data through 2024 are available in
                             <a href="https://wwwn.cdc.gov/NHISDataQueryTool/ER_Quarterly/index_quarterly.html" target="_blank_"> Interactive Quarterly Early Release Estimates.</a>
                             Estimates based on the 1997–2018 NHIS can be found in
                             <a href="https://www.cdc.gov/nchs/nhis/erkeyindicators.htm" target="_blank_"> Previous Early Release Reports on Key Health Indicators. </a>
@@ -165,13 +170,15 @@
                                             <option value="2023, Jul-Dec">2023, Jul-Dec</option>
                                             <option value="2024, Jan-Jun">2024, Jan-Jun</option>
                                             <option value="2024, Jul-Dec">2024, Jul-Dec</option>
+                                            <option value="2025, Jan-Jun">2025, Jan-Jun</option>
 
                                         </select>
                                     </div>
                                     <div class="flex-child-fill year-main">
                                         <label for="year">to:</label>
                                         <select id="year">
-                                            <option value="2024, Jul-Dec" selected>2024, Jul-Dec</option>
+                                            <option value="2025, Jan-Jun" selected>2025, Jan-Jun</option>
+                                            <option value="2024, Jul-Dec">2024, Jul-Dec</option>
                                             <option value="2024, Jan-Jun">2024, Jan-Jun</option>
                                             <option value="2023, Jul-Dec">2023, Jul-Dec</option>
                                             <option value="2023, Jan-Jun">2023, Jan-Jun</option>
@@ -214,216 +221,211 @@
                                                     <legend class="usa-sr-only"></legend>
                                                     <ul class="usa-unstyled-list">
                                                         <div class="shiny-options-group">
-                                                            <li>
-                                                                <input id="colLevels-" type="checkbox" name="colLevels" value="" />
-                                                                <label for="colLevels-"></label>
-                                                            </li>
-                                                        </div>
-                                                    </ul>
-                                                </fieldset>
-                                                <button class="action-button  usa-button-outline" id="colReset" type="button">Reset</button>
-                                            </ul>
+                                                        <li>
+                                                            <input id="colLevels-" type="checkbox" name="colLevels" value="" />
+                                                            <label for="colLevels-"></label>
+                                                        </li>
                                         </div>
-                                    </div>
-                                </div>
+                                        </ul>
                             </fieldset>
-                            <fieldset class="hide-if-trend">
-                                <fieldset class="">
-                                    <label for="row_var" class="">Group by (rows):</label>
-                                    <div role="group">
-                                        <div role="group">
-                                            <select id="row_var">
-                                                <optgroup label="Number or Percentage">
-                                                    <option value="ind" selected>(none)</option>
-                                                </optgroup>
-                                            </select>
-                                        </div>
-                                        <div>
-                                            <div class="dropdown black-text" id="rowDrop">
-                                                <button type="button" class="usa-accordion-button dropdown-toggle shiny-bound-input arrow-button" data-toggle="dropdown" aria-expanded="false">Select Levels</button>
-                                                <ul class="dropdown-menu dropdown-menu-form" aria-labelledby="rowDrop">
-                                                    <fieldset id="rowLevels" class="usa-fieldset-inputs usa-sans shiny-input-checkboxgroup">
-
-                                                        <legend class="usa-sr-only"></legend>
-                                                        <ul class="usa-unstyled-list">
-                                                            <div class="shiny-options-group">
-                                                                <li>
-                                                                    <input id="rowLevels-" type="checkbox" name="rowLevels" value="" />
-                                                                    <label for="rowLevels-"></label>
-                                                                </li>
-                                                            </div>
-                                                        </ul>
-                                                    </fieldset>
-                                                    <button class="action-button  usa-button-outline" id="rowReset" type="button">Reset</button>
-                                                </ul>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </fieldset>
-                                <button class="action-button  usa-button" id="switchRC" type="button">Switch rows/columns</button>
-                            </fieldset>
-                        </form>
-                    </div>
-                    <div class="col-sm-12 col-md-9">
-                        <ul id="meps-tabs" class="nav nav-pills">
-                            <li class="active">
-                                <a data-toggle="tab" href="#table-tab" id="table-pill">
-                                    <span class="tab-title table-tab">Table</span>
-                                </a>
-                            </li>
-                            <li class="">
-                                <a data-toggle="tab" href="#plot-tab" id="plot-pill">
-                                    <span class="tab-title plot-tab">Charts</span>
-                                </a>
-                            </li>
-                            <li class="">
-                                <a data-toggle="tab" href="#code-tab" id="code-pill">
-                                    <span class="tab-title code-tab">Technical notes</span>
-                                </a>
-                            </li>
-                        </ul>
-                        <div class="tab-content">
-                            <div id="updating-overlay">
-                                <div id="updating-text">Updating, please wait...</div>
-                            </div>
-                            <div id="table-tab" class="tab-pane active">
-                                <div class="caption-block">
-                                    <span id="table-title" class="caption"></span>
-                                    <a id="dl-table" title="" data-original-title="Download table" tabindex="0" class="em-tooltip usa-button download-button">
-                                        <span class="usa-sr-only">Download table</span>
-                                    </a>
-                                    <!--      <span id="table-caption" role="region" aria-live="polite" class="caption"></span> -->
-                                </div>
-                                <div id="loading">Loading data...</div>
-                                <table id="meps-table" cellspacing="0" width="100%"></table>
-                                <div id="table-footnotes" role="region" aria-live="polite">
-                                    <span id="table-caption2"></span>
-                                    <h3>Notes</h3>
-                                    <span id="qnotes"></span>
-                                    <!--         <span id="table-caption3"></span>  -->
-                                    <br>
-                                    <span id="notes"></span>
-                                    <p></p>
-                                    <p>
-                                        Due to the COVID-19 pandemic, NHIS data collection switched to a telephone-only mode beginning March 19, 2020.
-                                        Personal visits (with telephone attempts first) resumed in all areas in September 2020. In addition, from August-December 2020, a subsample of adult respondents
-                                        who completed the NHIS in 2019 were recontacted by telephone and asked to participate again. Response rates were lower and respondent characteristics were different
-                                        in April–December 2020. Differences observed in estimates between April–December 2020 and other time periods may have been impacted by these differences in respondent characteristics.
-                                    </p>
-                                <!--    <p>
-                                        Due to the COVID-19 pandemic, NHIS data collection switched to a telephone-only mode beginning March 19, 2020.
-                                        This resulted in lower response rates and differences in respondent characteristics for Quarter 2 (April–June).
-                                        Differences observed in estimates between April–June 2020 and earlier time periods may be partially or fully attributable to these changes.
-                                    </p>-->
-                                    <p>
-                                        Based on household interviews of a sample of the civilian noninstitutionalized population. All estimates are based on preliminary data files. Unknowns were not included in the denominators when calculating percentages. For more information on the data source, methods, and definitions used for this table or chart, refer to the
-                                        <a href="https://wwwn.cdc.gov/NHISDataQueryTool/ER_Biannual/earlyrelease202506-tech.pdf" target="_blank_">
-                                            Technical Notes for Early Release Estimates Based on data from the National Health Interview Survey.
-                                        </a>
-                                    </p>
-                                    <h3>Suggested citation</h3>
-                                    <div id="citation"></div>
-                                    </p><p>
-                                        <div id="source"></div>
-                                </div>
-                            </div>
-                            <div id="plot-tab" class="tab-pane">
-                                <div class="caption-block plot-dependent">
-                                    <span id="plot-title" class="caption"></span>
-                                                                        <a id="dl-plot" title="" data-original-title="Download plot" tabindex="0" class="em-tooltip usa-button download-button">
-                                        <span class="usa-sr-only">Download plot</span>
-                                    </a>
-                                    <!--        <span id="plot-caption" role="region" aria-live="polite" class="caption"></span>  -->
-                                </div>
-                                <div id="meps-plot" class="plot-dependent"></div>
-                                <div id="plot-warning">No non-missing data available for selections. Please try again.</div>
-                                <div id="plot-footnotes" class="in-front plot-dependent" role="region" aria-live="polite"></div>
-                                <h3>Notes</h3>
-                                <!--       <span id="plot-caption3"></span>  -->
-                                <span id="plot-qnotes"></span>
-                                <br>
-                                <span id="plotnotes"></span>
-                                <p></p>
-                                <p>
-                                    Due to the COVID-19 pandemic, NHIS data collection switched to a telephone-only mode beginning March 19, 2020. 
-                                    Personal visits (with telephone attempts first) resumed in all areas in September 2020. In addition, from August-December 2020, a subsample of adult respondents
-                                    who completed the NHIS in 2019 were recontacted by telephone and asked to participate again. Response rates were lower and respondent characteristics were different
-                                    in April–December 2020. Differences observed in estimates between April–December 2020 and other time periods may have been impacted by these differences in respondent characteristics.
-                                </p><p>
-                                    Based on household interviews of a sample of the civilian noninstitutionalized population.
-                                    All estimates are based on preliminary data files. Unknowns were not included in the denominators
-                                    when calculating percentages. For more information on the data source, methods, and definitions
-                                    used for this table or chart, refer to the
-                                    <a href="https://wwwn.cdc.gov/NHISDataQueryTool/ER_Biannual/earlyrelease202506-tech.pdf" target="_blank_">
-                                        Technical Notes for Early Release Estimates Based on data from the National Health Interview Survey.
-                                    </a>
-                                </p>
-                                <h3>Suggested citation</h3>
-                                <div id="plotcitation"></div>
-                                </p><p>
-                                    <div id="plotsource"></div>
-                            </div>
-                            <div id="code-tab" class="tab-pane">
-                                <h3>Interactive Biannual Early Release Estimates</h3>
-                                <p>
-                                    <!--  Interactive Biannual Early Release Estimates are tables and charts of descriptive statistics for various health measures
-        including health status, health care service access, health care service utilization, and health behaviors.
-        All estimates are unadjusted percentages based on preliminary data files and are released prior to final data editing and final weighting
-        to provide access to the most recent information from the National Health Interview Survey.-->
-                                    For more information on the data source, methods, and definitions used for these tables and charts,
-                                    refer to the
-                                    <a href="https://wwwn.cdc.gov/NHISDataQueryTool/ER_Biannual/earlyrelease202506-tech.pdf" target="_blank_">
-                                        Technical Notes for Early Release Estimates Based on data from the National Health Interview Survey.
-                                    </a>
-                                </p>
-                                <p>
-                                    Estimates based on the 1997–2018 NHIS can be found by clicking the link below:
-                                <p></p>
-                                <a href="https://www.cdc.gov/nchs/nhis/erkeyindicators.htm " target="_blank_">Early Release estimates for key health indicators based on the 1997–2018 NHIS</a>
-                                </p>
-                                Access to the full dataset can be found on Data.CDC.gov by clicking the link below:
-                                <p></p>
-                                <a href="https://data.cdc.gov/dataset/NHIS-Interactive-Biannual-Early-Release-Estimates/trpk-sp8z" target="_blank_">NHIS Interactive Biannual Early Release Estimates</a>
-                                </p>
-                            </div>
-                        </div>
+                            <button class="action-button  usa-button-outline" id="colReset" type="button">Reset</button>
+                            </ul>
                     </div>
                 </div>
-
-
-
-
-
-            </main>
-
-
-            <!-- Left / Bottom Nav -->
-
-
-
-
-
         </div>
+        </fieldset>
+        <fieldset class="hide-if-trend">
+            <fieldset class="">
+                <label for="row_var" class="">Group by (rows):</label>
+                <div role="group">
+                    <div role="group">
+                        <select id="row_var">
+                            <optgroup label="Number or Percentage">
+                                <option value="ind" selected>(none)</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                    <div>
+                        <div class="dropdown black-text" id="rowDrop">
+                            <button type="button" class="usa-accordion-button dropdown-toggle shiny-bound-input arrow-button" data-toggle="dropdown" aria-expanded="false">Select Levels</button>
+                            <ul class="dropdown-menu dropdown-menu-form" aria-labelledby="rowDrop">
+                                <fieldset id="rowLevels" class="usa-fieldset-inputs usa-sans shiny-input-checkboxgroup">
 
-        <div>
-            <a class='right usa-button usa-button-big usa-button-outline external-link'
-               href="https://github.com/HHS-NHIS/ER_Biannual" target="_blank">
-
-                View on GitHub <img src="externallink.gif" alt="External Link" height="14" width="14">
-
-            </a>
-
-
-
-            <a class='right usa-button usa-button-big usa-button-secondary'
-               href='mailto:niw2@cdc.gov?Subject=NHIS%20summary%20tables'>
-
-                Send feedback
-
-
-
-            </a>
+                                    <legend class="usa-sr-only"></legend>
+                                    <ul class="usa-unstyled-list">
+                                        <div class="shiny-options-group">
+                                        <li>
+                                            <input id="rowLevels-" type="checkbox" name="rowLevels" value="" />
+                                            <label for="rowLevels-"></label>
+                                        </li>
+                        </div>
+                        </ul>
+            </fieldset>
+            <button class="action-button  usa-button-outline" id="rowReset" type="button">Reset</button>
+            </ul>
+    </div>
+    </div>
+    </div>
+    </fieldset>
+    <button class="action-button  usa-button" id="switchRC" type="button">Switch rows/columns</button>
+    </fieldset>
+    </form>
+    </div>
+    <div class="col-sm-12 col-md-9">
+        <ul id="meps-tabs" class="nav nav-pills">
+            <li class="active">
+                <a data-toggle="tab" href="#table-tab" id="table-pill">
+                    <span class="tab-title table-tab">Table</span>
+                </a>
+            </li>
+            <li class="">
+                <a data-toggle="tab" href="#plot-tab" id="plot-pill">
+                    <span class="tab-title plot-tab">Charts</span>
+                </a>
+            </li>
+            <li class="">
+                <a data-toggle="tab" href="#code-tab" id="code-pill">
+                    <span class="tab-title code-tab">Technical notes</span>
+                </a>
+            </li>
+        </ul>
+        <div class="tab-content">
+            <div id="updating-overlay">
+                <div id="updating-text">Updating, please wait...</div>
+            </div>
+            <div id="table-tab" class="tab-pane active">
+                <div class="caption-block">
+                    <span id="table-title" class="caption"></span>
+                    <a id="dl-table" title="" data-original-title="Download table" tabindex="0" class="em-tooltip usa-button download-button">
+                        <span class="usa-sr-only">Download table</span>
+                    </a>
+                    <!--      <span id="table-caption" role="region" aria-live="polite" class="caption"></span> -->
+                </div>
+                <div id="loading">Loading data...</div>
+                <table id="meps-table" cellspacing="0" width="100%"></table>
+                <div id="table-footnotes" role="region" aria-live="polite">
+                    <span id="table-caption2"></span>
+                    <h3>Notes</h3>
+                    <span id="qnotes"></span>
+                    <!--         <span id="table-caption3"></span>  -->
+                    <br>
+                    <span id="notes"></span>
+                    <p></p>
+                    <p>
+                        Due to the COVID-19 pandemic, NHIS data collection switched to a telephone-only mode beginning March 19, 2020.
+                        Personal visits (with telephone attempts first) resumed in all areas in September 2020. In addition, from August-December 2020, a subsample of adult respondents
+                        who completed the NHIS in 2019 were recontacted by telephone and asked to participate again. Response rates were lower and respondent characteristics were different
+                        in April–December 2020. Differences observed in estimates between April–December 2020 and other time periods may have been impacted by these differences in respondent characteristics.
+                    </p>
+                    <!--    <p>
+                            Due to the COVID-19 pandemic, NHIS data collection switched to a telephone-only mode beginning March 19, 2020.
+                            This resulted in lower response rates and differences in respondent characteristics for Quarter 2 (April–June).
+                            Differences observed in estimates between April–June 2020 and earlier time periods may be partially or fully attributable to these changes.
+                        </p>-->
+                    <p>
+                        Based on household interviews of a sample of the civilian noninstitutionalized population. All estimates are based on preliminary data files. Unknowns were not included in the denominators when calculating percentages. For more information on the data source, methods, and definitions used for this table or chart, refer to the
+                        <a href="https://wwwn.cdc.gov/NHISDataQueryTool/ER_Biannual/earlyrelease202601-tech.pdf" target="_blank_">
+                            Technical Notes for Early Release Estimates Based on data from the National Health Interview Survey.
+                        </a>
+                    </p>
+                    <h3>Suggested citation</h3>
+                    <div id="citation"></div>
+                    </p><p>
+                        <div id="source"></div>
+                </div>
+            </div>
+            <div id="plot-tab" class="tab-pane">
+                <div class="caption-block plot-dependent">
+                    <span id="plot-title" class="caption"></span>
+                    <a id="dl-plot" title="" data-original-title="Download plot" tabindex="0" class="em-tooltip usa-button download-button">
+                        <span class="usa-sr-only">Download plot</span>
+                    </a>
+                    <!--        <span id="plot-caption" role="region" aria-live="polite" class="caption"></span>  -->
+                </div>
+                <div id="meps-plot" class="plot-dependent"></div>
+                <div id="plot-warning">No non-missing data available for selections. Please try again.</div>
+                <div id="plot-footnotes" class="in-front plot-dependent" role="region" aria-live="polite"></div>
+                <h3>Notes</h3>
+                <!--       <span id="plot-caption3"></span>  -->
+                <span id="plot-qnotes"></span>
+                <br>
+                <span id="plotnotes"></span>
+                <p></p>
+                <p>
+                    Due to the COVID-19 pandemic, NHIS data collection switched to a telephone-only mode beginning March 19, 2020.
+                    Personal visits (with telephone attempts first) resumed in all areas in September 2020. In addition, from August-December 2020, a subsample of adult respondents
+                    who completed the NHIS in 2019 were recontacted by telephone and asked to participate again. Response rates were lower and respondent characteristics were different
+                    in April–December 2020. Differences observed in estimates between April–December 2020 and other time periods may have been impacted by these differences in respondent characteristics.
+                </p><p>
+                    Based on household interviews of a sample of the civilian noninstitutionalized population.
+                    All estimates are based on preliminary data files. Unknowns were not included in the denominators
+                    when calculating percentages. For more information on the data source, methods, and definitions
+                    used for this table or chart, refer to the
+                    <a href="https://wwwn.cdc.gov/NHISDataQueryTool/ER_Biannual/earlyrelease202601-tech.pdf" target="_blank_">
+                        Technical Notes for Early Release Estimates Based on data from the National Health Interview Survey.
+                    </a>
+                </p>
+                <h3>Suggested citation</h3>
+                <div id="plotcitation"></div>
+                </p><p>
+                    <div id="plotsource"></div>
+            </div>
+            <div id="code-tab" class="tab-pane">
+                <h3>Interactive Biannual Early Release Estimates</h3>
+                <p>
+                    <!--  Interactive Biannual Early Release Estimates are tables and charts of descriptive statistics for various health measures
+                    including health status, health care service access, health care service utilization, and health behaviors.
+                    All estimates are unadjusted percentages based on preliminary data files and are released prior to final data editing and final weighting
+                    to provide access to the most recent information from the National Health Interview Survey.-->
+                    For more information on the data source, methods, and definitions used for these tables and charts,
+                    refer to the
+                    <a href="https://wwwn.cdc.gov/NHISDataQueryTool/ER_Biannual/earlyrelease202601-tech.pdf" target="_blank_">
+                        Technical Notes for Early Release Estimates Based on data from the National Health Interview Survey.
+                    </a>
+                </p>
+                <p>
+                    Estimates based on the 1997–2018 NHIS can be found by clicking the link below:
+                <p></p>
+                <a href="https://www.cdc.gov/nchs/nhis/erkeyindicators.htm " target="_blank_">Early Release estimates for key health indicators based on the 1997–2018 NHIS</a>
+                </p>
+                Access to the full dataset can be found on Data.CDC.gov by clicking the link below:
+                <p></p>
+                <a href="https://data.cdc.gov/dataset/NHIS-Interactive-Biannual-Early-Release-Estimates/trpk-sp8z" target="_blank_">NHIS Interactive Biannual Early Release Estimates</a>
+                </p>
+            </div>
         </div>
+    </div>
+    </div>
+
+
+
+
+
+    </main>
+
+
+    <!-- Left / Bottom Nav -->
+    </div>
+
+    <div>
+        <a class='right usa-button usa-button-big usa-button-outline external-link'
+           href="https://github.com/HHS-NHIS/ER_Biannual" target="_blank">
+
+            View on GitHub <img src="externallink.gif" alt="External Link" height="14" width="14">
+
+        </a>
+
+
+
+        <a class='right usa-button usa-button-big usa-button-secondary'
+           href='mailto:niw2@cdc.gov?Subject=NHIS%20summary%20tables'>
+
+            Send feedback
+
+
+
+        </a>
+    </div>
     </div>
 
     <div class="row d-none d-lg-block">

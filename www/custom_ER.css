@@ -39,6 +39,14 @@ header a {text-decoration: none;}
   padding: 0 10px;
 }
 
+.cdc-gs202510-banner {
+    background: #FBF0E8;
+    padding: 0.25rem 1rem;
+    margin: 0.5rem auto;
+    border-radius: 0.25rem;
+    color: #000;
+}
+
 .search-icon,
 .search-icon:hover, .search-icon:active,
 .search-icon:focus, .search-icon:visited {
