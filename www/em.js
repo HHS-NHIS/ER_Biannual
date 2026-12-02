@@ -659,23 +659,53 @@ $(document).ready(function () {
             y_max22 = Math.max.apply(null, y_line.filter(function (n) { return !isNaN(n); })) + 10;
 
 
-                lcl_y_line = y_ses.slice(0, 1).toString().split(',').map(Number),
+            lcl_y_line = y_ses.slice(0, 1).toString().split(',').map(Number),
                 ucl_y_line = y_ses.slice(-1).toString().split(',').map(Number),
 
                 y_min = Math.min.apply(null, lcl_y_line.filter(function (n) { return !isNaN(n); })),
                 y_max = Math.max.apply(null, ucl_y_line.filter(function (n) { return !isNaN(n); })) + 10,
 
-            // hovertemplate= "hovertemplate";
-            labelRows = countBreaks(y_labels);
+                // hovertemplate= "hovertemplate";
+                labelRows = countBreaks(y_labels);
             hideLegend = (rowX == 'ind' && colX == 'ind');
             hideYaxis = false;
             //layout.yaxis = {tickformat: '0,.5',   title: 'Percent'};
             //layout.yaxis = { tickformat: '0,.5', hoverformat: hoverfmt, title: 'Percent' };
             //layout.yaxis = { tickformat: '0,.5', range: [0, y_max], hoverformat: hoverfmt, title: 'Percent' };
-            layout.yaxis = { tickformat: '0,.5', range: [0, y_max22], hoverformat: hoverfmt, title: 'Percent' };
-            layout.margin.l = 60;
+
+            //layout.yaxis = { tickformat: '0,.5', range: [0, y_max22], hoverformat: hoverfmt, title: 'Percent' };
+            //layout.margin.l = 60;
+
             //layout.xaxis = x.length < 5 ? {tickvals: x_values,  title: 'Year'} : {};
-            layout.xaxis = x.length < 15 ? { tickvals: x_values, ticktext: x_names, title: 'Year' } : {};
+
+
+            //layout.xaxis = x.length < 15 ? { tickvals: x_values, ticktext: x_names, title: 'Year' } : {};
+            //layout.margin.b = 160;
+
+            // Reset trend-axis settings each time the trend plot is drawn.
+            // This is required because the same layout object is also reused by bar plots.
+            layout.yaxis = {
+                tickformat: '0,.5',
+                range: [0, y_max22],
+                hoverformat: hoverfmt,
+                title: 'Percent'
+            };
+            layout.margin.l = 60;
+
+            // Force every half-year period to remain visible on the x axis.
+            layout.xaxis = {
+                type: 'category',
+                categoryorder: 'array',
+                categoryarray: x_names,
+                tickmode: 'array',
+                tickvals: x_names,
+                ticktext: x_names,
+                tickangle: -45,
+                automargin: true,
+                title: 'Year'
+            };
+
+            layout.margin.b = 160;
             //        [ '2017Q1', '2017Q2', '2017Q3', '2017Q4',
             //          '2018Q1', '2018Q2', '2018Q3', '2018Q4'],  title: 'Year'} : {};
 
@@ -713,6 +743,7 @@ $(document).ready(function () {
                 showline: false, zeroline: false, showticklabels: false
             };
             layout.margin.l = hideYaxis ? 20 : 140;
+            layout.margin.b = 110;
         }
 
         layout.xaxis.fixedrange = true;
@@ -914,9 +945,9 @@ $(document).ready(function () {
 
 
 
-      //  var titleCaption2 = showSEs ? qnewtitle3 :
-       //     qnewtitle3.replace(" (95% confidence intervals)", "");
-      //  $('#table-title2').text(titleCaption2);
+        //  var titleCaption2 = showSEs ? qnewtitle3 :
+        //     qnewtitle3.replace(" (95% confidence intervals)", "");
+        //  $('#table-title2').text(titleCaption2);
 
 
 
